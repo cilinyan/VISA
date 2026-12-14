@@ -78,26 +78,29 @@ ChatUniVi_ROOT
 3. Open-Vocabulary Video Instance Segmentation Dataset: [LV-VIS](https://github.com/haochenheheda/LVVIS/tree/main).
    Download `mask_dict.json` and `meta_expressions.json` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/LVVIS-Ref), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EttXAjMV8yFJhHMQwX3mIw0BP7dymKV-cuw4uAotDaAwYw?e=j6Y44X), or [BaiduPan](https://pan.baidu.com/s/1LOWPnuxXF_LXGSL7osRptA?pwd=visa). Then, put the annotations files in the `$RVOS_ROOT/lvvis/train` directory as follows.
 
-> **Download via Hugging Face (Recommended)**
->
-> All pre-processed annotation files above (`Ref-Youtube-VOS`, `davis17`, and `LVVIS-Ref`) are hosted on [🤗 yancl/revos_eccv_dataset](https://huggingface.co/datasets/yancl/revos_eccv_dataset). You can download them all at once via CLI or Python:
->
-> ```shell
-> # Using huggingface-cli (or `hf download`)
-> huggingface-cli download yancl/revos_eccv_dataset --repo-type dataset --local-dir ./revos_eccv_dataset
-> ```
->
-> ```python
-> from huggingface_hub import snapshot_download
->
-> snapshot_download(
->     repo_id="yancl/revos_eccv_dataset",
->     repo_type="dataset",
->     local_dir="./revos_eccv_dataset",
-> )
-> ```
->
-> Then place `Ref-Youtube-VOS/train/mask_dict.pkl`, `davis17/{train,valid}/mask_dict.pkl`, and `LVVIS-Ref/{mask_dict.json,meta_expressions.json}` (into `$RVOS_ROOT/lvvis/train/`) following the directory structure below.
+<details>
+<summary><strong>Download via Hugging Face (Recommended)</strong></summary>
+
+All pre-processed annotation files above (`Ref-Youtube-VOS`, `davis17`, and `LVVIS-Ref`) are hosted on [🤗 yancl/revos_eccv_dataset](https://huggingface.co/datasets/yancl/revos_eccv_dataset). You can download them all at once via CLI or Python:
+
+```shell
+# Using huggingface-cli (or `hf download`)
+huggingface-cli download yancl/revos_eccv_dataset --repo-type dataset --local-dir ./revos_eccv_dataset
+```
+
+```python
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="yancl/revos_eccv_dataset",
+    repo_type="dataset",
+    local_dir="./revos_eccv_dataset",
+)
+```
+
+Then place `Ref-Youtube-VOS/train/mask_dict.pkl`, `davis17/{train,valid}/mask_dict.pkl`, and `LVVIS-Ref/{mask_dict.json,meta_expressions.json}` (into `$RVOS_ROOT/lvvis/train/`) following the directory structure below.
+
+</details>
 ```
 RVOS_ROOT
 ├── ReVOS
