@@ -73,35 +73,10 @@ ChatUniVi_ROOT
 
 1. Reasoning Video Segmentation Datasets: [ReVOS](https://github.com/cilinyan/ReVOS-api).
 2. Referring Video Segmentation Datasets: [Ref-Youtube-VOS](https://github.com/wjn922/ReferFormer/blob/main/docs/data.md), [Ref-DAVIS17](https://github.com/wjn922/ReferFormer/blob/main/docs/data.md), [MeViS](https://github.com/henghuiding/MeViS).
-   - Ref-Youtube-VOS: Download `mask_dict.pkl` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/Ref-Youtube-VOS), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EqR9g3yWG5pPtVoil0EfsbgBJhCZ7YwaRG9w9GsYy1_N5g?e=JLaJfc), or [BaiduPan](https://pan.baidu.com/s/1mbJaDDy0UTlA7sysp0zypg?pwd=visa).
-   - Ref-DAVIS17: Download `mask_dict.pkl` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/davis17), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/Eq8bmGqNcYxGhQ1bioN65q4B_gPxIabpJUjGaV5uqcaq3w?e=2J6Ldp), or [BaiduPan](https://pan.baidu.com/s/1Gg5qPvxRZMKDp0JrVRJ75w?pwd=visa).
+   - Ref-Youtube-VOS: Download `mask_dict.pkl` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/Ref-Youtube-VOS), [Google Drive](https://drive.google.com/drive/folders/1jI92xcU7gQYzH52JKGL72FkyUW-S15Gh), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EqR9g3yWG5pPtVoil0EfsbgBJhCZ7YwaRG9w9GsYy1_N5g?e=JLaJfc), or [BaiduPan](https://pan.baidu.com/s/1mbJaDDy0UTlA7sysp0zypg?pwd=visa).
+   - Ref-DAVIS17: Download `mask_dict.pkl` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/davis17), [Google Drive](https://drive.google.com/drive/folders/1jI92xcU7gQYzH52JKGL72FkyUW-S15Gh), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/Eq8bmGqNcYxGhQ1bioN65q4B_gPxIabpJUjGaV5uqcaq3w?e=2J6Ldp), or [BaiduPan](https://pan.baidu.com/s/1Gg5qPvxRZMKDp0JrVRJ75w?pwd=visa).
 3. Open-Vocabulary Video Instance Segmentation Dataset: [LV-VIS](https://github.com/haochenheheda/LVVIS/tree/main).
-   Download `mask_dict.json` and `meta_expressions.json` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/LVVIS-Ref), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EttXAjMV8yFJhHMQwX3mIw0BP7dymKV-cuw4uAotDaAwYw?e=j6Y44X), or [BaiduPan](https://pan.baidu.com/s/1LOWPnuxXF_LXGSL7osRptA?pwd=visa). Then, put the annotations files in the `$RVOS_ROOT/lvvis/train` directory as follows.
-
-<details>
-<summary><strong>Download via Hugging Face (Recommended)</strong></summary>
-
-All pre-processed annotation files above (`Ref-Youtube-VOS`, `davis17`, and `LVVIS-Ref`) are hosted on [🤗 yancl/revos_eccv_dataset](https://huggingface.co/datasets/yancl/revos_eccv_dataset). You can download them all at once via CLI or Python:
-
-```shell
-# Using huggingface-cli (or `hf download`)
-huggingface-cli download yancl/revos_eccv_dataset --repo-type dataset --local-dir ./revos_eccv_dataset
-```
-
-```python
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    repo_id="yancl/revos_eccv_dataset",
-    repo_type="dataset",
-    local_dir="./revos_eccv_dataset",
-)
-```
-
-Then place `Ref-Youtube-VOS/train/mask_dict.pkl`, `davis17/{train,valid}/mask_dict.pkl`, and `LVVIS-Ref/{mask_dict.json,meta_expressions.json}` (into `$RVOS_ROOT/lvvis/train/`) following the directory structure below.
-
-</details>
-
+   Download `mask_dict.json` and `meta_expressions.json` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/LVVIS-Ref), [Google Drive](https://drive.google.com/drive/folders/1jI92xcU7gQYzH52JKGL72FkyUW-S15Gh), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EttXAjMV8yFJhHMQwX3mIw0BP7dymKV-cuw4uAotDaAwYw?e=j6Y44X), or [BaiduPan](https://pan.baidu.com/s/1LOWPnuxXF_LXGSL7osRptA?pwd=visa). Then, put the annotations files in the `$RVOS_ROOT/lvvis/train` directory as follows.
 ```
 RVOS_ROOT
 ├── ReVOS
@@ -194,7 +169,7 @@ deepspeed --master_port=24999 train_ds.py \
 <details open>
 <summary> <strong>2. Using <a href="https://github.com/dvlab-research/LLaMA-VID">LLaMA-VID</a> to generate target frame for each video</a></strong> </summary>
 
-> You can directly download the results of our run from [OneDrive](https://mailsjlueducn-my.sharepoint.com/:u:/g/personal/yancl9918_mails_jlu_edu_cn/ETmoJF2i8ZZBsgIwdELiL8gBfptZZoPWjx6Y0eH6Myr3sw?e=mTt6rO) or [BaiduPan](https://pan.baidu.com/s/1YWs6NLPvANfhgUBHKQwnBg?pwd=visa)
+> You can directly download the results of our run from [Google Drive](https://drive.google.com/drive/folders/1aVYZpRdOQ1oMG_twxHMghRfZFJrYd_hF), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:u:/g/personal/yancl9918_mails_jlu_edu_cn/ETmoJF2i8ZZBsgIwdELiL8gBfptZZoPWjx6Y0eH6Myr3sw?e=mTt6rO), or [BaiduPan](https://pan.baidu.com/s/1YWs6NLPvANfhgUBHKQwnBg?pwd=visa)
 
 - Run [http_server_mp.py](https://github.com/cilinyan/VISA/blob/main/utils_llamavid/llamavid_server.py) to build the API server for LLaMA-VID [`[demo]`](https://github.com/cilinyan/VISA/blob/c53d2cd31407eab583c5eb04f84fd95b4694f2ce/utils_llamavid/llamavid_server.py#L215-L220)
    ```shell
