@@ -101,6 +101,7 @@ snapshot_download(
 Then place `Ref-Youtube-VOS/train/mask_dict.pkl`, `davis17/{train,valid}/mask_dict.pkl`, and `LVVIS-Ref/{mask_dict.json,meta_expressions.json}` (into `$RVOS_ROOT/lvvis/train/`) following the directory structure below.
 
 </details>
+
 ```
 RVOS_ROOT
 ├── ReVOS
