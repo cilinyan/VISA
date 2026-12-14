@@ -4,6 +4,7 @@
 [![ GitHub stars ](https://badgen.net/github/stars/cilinyan/VISA)](https://github.com/cilinyan/VISA)
 [![arXiv](https://img.shields.io/badge/arXiv-2407.11325-972B24)](http://arxiv.org/abs/2407.11325)
 [![Static Badge](https://img.shields.io/badge/dataset-ReVOS-3F7EBC)](https://github.com/cilinyan/ReVOS-api)
+[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-FFD21E)](https://huggingface.co/datasets/yancl/revos_eccv_dataset)
 </div></font>
 
 <div align=center>
@@ -72,10 +73,31 @@ ChatUniVi_ROOT
 
 1. Reasoning Video Segmentation Datasets: [ReVOS](https://github.com/cilinyan/ReVOS-api).
 2. Referring Video Segmentation Datasets: [Ref-Youtube-VOS](https://github.com/wjn922/ReferFormer/blob/main/docs/data.md), [Ref-DAVIS17](https://github.com/wjn922/ReferFormer/blob/main/docs/data.md), [MeViS](https://github.com/henghuiding/MeViS).
-   - Ref-Youtube-VOS: Download `mask_dict.pkl` from [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EqR9g3yWG5pPtVoil0EfsbgBJhCZ7YwaRG9w9GsYy1_N5g?e=JLaJfc) or [BaiduPan](https://pan.baidu.com/s/1mbJaDDy0UTlA7sysp0zypg?pwd=visa).
-   - Ref-DAVIS17: Download `mask_dict.pkl` from [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/Eq8bmGqNcYxGhQ1bioN65q4B_gPxIabpJUjGaV5uqcaq3w?e=2J6Ldp) or [BaiduPan](https://pan.baidu.com/s/1Gg5qPvxRZMKDp0JrVRJ75w?pwd=visa).
+   - Ref-Youtube-VOS: Download `mask_dict.pkl` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/Ref-Youtube-VOS), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EqR9g3yWG5pPtVoil0EfsbgBJhCZ7YwaRG9w9GsYy1_N5g?e=JLaJfc), or [BaiduPan](https://pan.baidu.com/s/1mbJaDDy0UTlA7sysp0zypg?pwd=visa).
+   - Ref-DAVIS17: Download `mask_dict.pkl` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/davis17), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/Eq8bmGqNcYxGhQ1bioN65q4B_gPxIabpJUjGaV5uqcaq3w?e=2J6Ldp), or [BaiduPan](https://pan.baidu.com/s/1Gg5qPvxRZMKDp0JrVRJ75w?pwd=visa).
 3. Open-Vocabulary Video Instance Segmentation Dataset: [LV-VIS](https://github.com/haochenheheda/LVVIS/tree/main).
-   Download `mask_dict.json` and `meta_expressions.json` from [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EttXAjMV8yFJhHMQwX3mIw0BP7dymKV-cuw4uAotDaAwYw?e=j6Y44X) or [BaiduPan](https://pan.baidu.com/s/1LOWPnuxXF_LXGSL7osRptA?pwd=visa). Then, put the annotations files in the `$RVOS_ROOT/lvvis/train` directory as follows.
+   Download `mask_dict.json` and `meta_expressions.json` from [Hugging Face](https://huggingface.co/datasets/yancl/revos_eccv_dataset/tree/main/LVVIS-Ref), [OneDrive](https://mailsjlueducn-my.sharepoint.com/:f:/g/personal/yancl9918_mails_jlu_edu_cn/EttXAjMV8yFJhHMQwX3mIw0BP7dymKV-cuw4uAotDaAwYw?e=j6Y44X), or [BaiduPan](https://pan.baidu.com/s/1LOWPnuxXF_LXGSL7osRptA?pwd=visa). Then, put the annotations files in the `$RVOS_ROOT/lvvis/train` directory as follows.
+
+> **Download via Hugging Face (Recommended)**
+>
+> All pre-processed annotation files above (`Ref-Youtube-VOS`, `davis17`, and `LVVIS-Ref`) are hosted on [🤗 yancl/revos_eccv_dataset](https://huggingface.co/datasets/yancl/revos_eccv_dataset). You can download them all at once via CLI or Python:
+>
+> ```shell
+> # Using huggingface-cli (or `hf download`)
+> huggingface-cli download yancl/revos_eccv_dataset --repo-type dataset --local-dir ./revos_eccv_dataset
+> ```
+>
+> ```python
+> from huggingface_hub import snapshot_download
+>
+> snapshot_download(
+>     repo_id="yancl/revos_eccv_dataset",
+>     repo_type="dataset",
+>     local_dir="./revos_eccv_dataset",
+> )
+> ```
+>
+> Then place `Ref-Youtube-VOS/train/mask_dict.pkl`, `davis17/{train,valid}/mask_dict.pkl`, and `LVVIS-Ref/{mask_dict.json,meta_expressions.json}` (into `$RVOS_ROOT/lvvis/train/`) following the directory structure below.
 ```
 RVOS_ROOT
 ├── ReVOS
