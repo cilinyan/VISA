@@ -5,6 +5,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2407.11325-972B24)](http://arxiv.org/abs/2407.11325)
 [![Static Badge](https://img.shields.io/badge/dataset-ReVOS-3F7EBC)](https://github.com/cilinyan/ReVOS-api)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-FFD21E)](https://huggingface.co/datasets/yancl/revos_eccv_dataset)
+[![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-VISA--7B-FFD21E)](https://huggingface.co/yancl/VISA-7B)
 </div></font>
 
 <div align=center>
@@ -117,6 +118,13 @@ RVOS_ROOT
 ### 2. Pre-trained weights
 
 <details open>
+<summary> <strong>VISA</strong> </summary>
+
+Download our pre-trained VISA-7B weights from [Hugging Face](https://huggingface.co/yancl/VISA-7B).
+
+</details>
+
+<details open>
 <summary> <strong>Chat-UniVi</strong> </summary>
 
 To train VISA-7B or 13B, you need to download Chat-UniVi weights from [Chat-UniVi-7B](https://huggingface.co/Chat-UniVi/Chat-UniVi) and [Chat-UniVi-13B](https://huggingface.co/Chat-UniVi/Chat-UniVi-13B).
@@ -207,7 +215,7 @@ python eval_revos.py /PATH/TO/FINAL_ANNOTATION [ARGS]
   
 - [x] Release code with `Text-guided Frame Sampler`'s Local Sampling
 
-- [ ] Release VISA model weights [issue #6](https://github.com/cilinyan/VISA/issues/6)
+- [x] Release VISA model weights ([Hugging Face](https://huggingface.co/yancl/VISA-7B), [issue #6](https://github.com/cilinyan/VISA/issues/6))
 
 - [ ] Release code with `Text-guided Frame Sampler`'s Global-Local Sampling
 
